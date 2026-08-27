@@ -1,7 +1,16 @@
-import { Hero, Panel } from "compositions";
+import { Hero, Panel, ReviewCard } from "compositions";
 import { useMediaQuery } from "hooks";
 import { Flex, FlexItem, Section } from "layout";
-import { Image, Text, TextContentHeading, TextContentTitle } from "primitives";
+import {
+  Image,
+  Text,
+  TextContentHeading,
+  TextContentTitle,
+  TextHeading,
+} from "primitives";
+
+const reviewAvatarSrc =
+  "https://api.builder.io/api/v1/image/assets/TEMP/8f67837ae7d8374c61d72f55f827d30f4e550ebd?width=80";
 
 export function PanelSections() {
   const { isMobile } = useMediaQuery();
@@ -95,6 +104,40 @@ export function PanelSections() {
             size="medium"
           />
         </Panel>
+      </Section>
+
+      <Section padding={sectionPadding} variant="subtle">
+        <Flex container direction="column" gap={flexGap} alignSecondary="stretch">
+          <TextHeading>Latest reviews</TextHeading>
+          <FlexItem>
+            <Flex wrap type="third" gap={flexGap}>
+              <ReviewCard
+                stars={5}
+                title="Review title"
+                body="Review body"
+                name="Reviewer name"
+                date="Date"
+                src={reviewAvatarSrc}
+              />
+              <ReviewCard
+                stars={5}
+                title="Review title"
+                body="Review body"
+                name="Reviewer name"
+                date="Date"
+                src={reviewAvatarSrc}
+              />
+              <ReviewCard
+                stars={5}
+                title="Review title"
+                body="Review body"
+                name="Reviewer name"
+                date="Date"
+                src={reviewAvatarSrc}
+              />
+            </Flex>
+          </FlexItem>
+        </Flex>
       </Section>
 
       <Hero
