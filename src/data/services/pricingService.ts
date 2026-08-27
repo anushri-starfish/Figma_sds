@@ -26,7 +26,7 @@ export const pricingService = {
         id: "advanced-monthly",
         name: "Advanced",
         description: "For growing businesses",
-        price: 10,
+        price: 20,
         currency: "$",
         interval: "month",
         features: ["Kept promises", "Better intentions", "480 credits"],
